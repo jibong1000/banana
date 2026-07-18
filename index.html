@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>생활 속 항상성 탐구 챗봇</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --background-color: #ecf0f1;
+            --chat-bg: #ffffff;
+            --bot-msg: #f2f4f4;
+            --user-msg: #34495e;
+        }
+
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 500px;
+            height: 92vh;
+            background: var(--chat-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 18px;
+            text-align: center;
+            font-size: 1.15rem;
+            font-weight: bold;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .message.bot {
+            background: var(--bot-msg);
+            color: #2c3e50;
+            align-self: flex-start;
+            border-top-left-radius: 2px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .message.user {
+            background: var(--user-msg);
+            color: white;
+            align-self: flex-end;
+            border-top-right-radius: 2px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 14px;
+            background: #f8f9f9;
+            border-top: 1px solid #d5dbdb;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 8px;
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        .chat-input-area button {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            margin-left: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .chat-input-area button:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">
+        교과서 기반 🧠 일상 속 항상성 챗봇
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input-area">
+        <input type="text" id="userInput" placeholder="질문을 던져보세요! (예: 짠 거 먹으면 왜 목말라?)" onkeypress="handleKeyPress(event)">
+        <button onclick="sendMessage()">전송</button>
+    </div>
+</div>
+
+<script>
+    const chatMessages = document.getElementById('chatMessages');
+    const userInput = document.getElementById('userInput');
+
+    window.onload = function() {
+        appendMessage("bot", "반가워! 우리 몸이 상태를 일정하게 유지하는 '항상성' 원리에 대해 탐구해보자. 춥거나, 덥거나, 짜게 먹었을 때 우리 몸에 일어나는 변화 중 궁금한 걸 자유롭게 질문해봐! 🙋‍♂️");
+    };
+
+    function handleKeyPress(event) {
+        if (event.key === 'Enter') sendMessage();
+    }
+
+    function sendMessage() {
+        const text = userInput.value.trim();
+        if (!text) return;
+
+        appendMessage("user", text);
+        userInput.value = '';
+
+        setTimeout(() => { processSmartResponse(text); }, 600);
+    }
+
+    function appendMessage(sender, text) {
+        const msgDiv = document.createElement('div');
+        msgDiv.classList.add('message', sender);
+        msgDiv.innerHTML = text.replace(/\n/g, '<br>');
+        chatMessages.appendChild(msgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function processSmartResponse(input) {
+        const text = input.toLowerCase();
+
+        // 1. 삼투압 조절 관련 (짠 음식, 갈증, 오줌)
+        if (text.includes("짜") || text.includes("소금") || text.includes("라면") || text.includes("갈증") || text.includes("목말라") || text.includes("오줌") || text.includes("화장실")) {
+            appendMessage("bot", "물이나 오줌 양에 관한 현상은 교과서의 **'삼투압 조절'**과 깊은 관련이 있어!\n\n짜게 먹으면 혈액의 농도(삼투압)가 높아져. 이때 뇌(간뇌 시상하부)가 이를 감지하고 콩팥에게 명령을 내리지. 혹시 콩팥에서 물을 다시 흡수하라고 명령하는 **'이 호르몬'**의 이름을 알고 있니?");
+            return;
+        }
+
+        // 2. 체온 조절 관련 (추위, 더위, 땀, 닭살)
+        if (text.includes("더워") || text.includes("땀") || text.includes("추워") || text.includes("닭살") || text.includes("떨려")) {
+            appendMessage("bot", "체온 변화에 반응하는 행동이네! 이건 교과서의 **'체온 조절'** 단원이야.\n\n더울 땐 땀을 흘리고 피부 근처 혈관을 넓혀 열을 내보내고, 추울 땐 몸을 떨며 혈관을 좁히지. 이 모든 과정은 우리 몸의 **'자율 신경계'**와 **'호르몬'**이 조절하는데, 우리 몸의 체온 조절 중추 역할을 하는 '뇌'의 부위가 어디인지 기억나니?");
+            return;
+        }
+
+        // 3. 혈당량 조절 관련 (배고픔, 단것, 밥, 당뇨)
+        if (text.includes("배고") || text.includes("초콜릿") || text.includes("당") || text.includes("단것") || text.includes("밥 먹으")) {
+            appendMessage("bot", "에너지원인 혈당과 관련된 이야기구나! 바로 **'혈당량 조절'** 개념이야.\n\n밥을 먹으면 혈당이 올라가고, 운동을 하거나 굶으면 혈당이 내려가. 우리 몸(이자)에서는 이 혈당을 일정하게 맞추기 위해 서로 반대로 작용하는 두 가지 호르몬을 분비해. 혹시 혈당을 낮춰주는 대표적인 호르몬 이름이 뭔지 알고 있니?");
+            return;
+        }
+
+        // 4. 운동/심장박동 관련 (달리기, 숨 가쁨, 심장)
+        if (text.includes("달리") || text.includes("운동") || text.includes("숨") || text.includes("심장")) {
+            appendMessage("bot", "격렬하게 움직일 때의 변화구나! 운동을 하면 세포가 산소를 많이 필요로 해서 심장이 빨리 뛰고 숨이 가빠져.\n\n이때 내 의지와 상관없이 심장박동을 빠르게 만드는 신경은 자율신경계 중 **'교감 신경'**일까, **'부교감 신경'**일까?");
+            return;
+        }
+
+        // 5. 정답 답변 대응 (학생이 퀴즈에 답했을 때)
+        if (text.includes("항이뇨") || text.includes("adh")) {
+            appendMessage("bot", "딩동댕! 정답이야. **항이뇨 호르몬(ADH)**이 분비되어 콩팥에서 수분을 재흡수하기 때문에 갈증을 느끼고 오줌 양이 줄어드는 거란다. 완벽하게 이해했네!");
+            return;
+        }
+        if (text.includes("간뇌") || text.includes("시상하부")) {
+            appendMessage("bot", "정확해! 모든 항상성 조절의 총지휘관은 바로 **간뇌 시상하부**야. 간뇌가 척수와 자율신경, 그리고 뇌하수체를 통해 온몸을 제어하는 거지. 훌륭해!");
+            return;
+        }
+        if (text.includes("인슐린")) {
+            appendMessage("bot", "맞았어! 이자의 베타 세포에서 분비되는 **인슐린**이 포도당을 글리코젠으로 바꿔 혈당을 낮춰주지. 반대로 혈당이 낮을 때는 글루카곤이 작용해. 이렇게 반대로 작용하는 걸 '길항 작용'이라고 해.");
+            return;
+        }
+        if (text.includes("교감")) {
+            appendMessage("bot", "정답! 긴장하거나 운동할 때 몸을 흥분시키는 것은 **교감 신경**이야. 반대로 휴식을 취할 때는 부교감 신경이 작동해서 심장 박동을 느리게 만들지.");
+            return;
+        }
+
+        // 예외 처리 (매칭되는 키워드가 없을 때)
+        appendMessage("bot", "흥미로운 질문이네! 그 현상도 우리 몸이 일정함을 유지하려는 **항상성**과 관련이 있을 거야.\n\n혹시 그 현상이 **'체온'**, **'오줌(삼투압)'**, **'혈당(에너지)'**, **'심장박동'** 중 어느 것과 가장 관련이 깊은지 단어로 말해줄래? 함께 교과서 원리를 찾아보자!");
+    }
+</script>
+
+</body>
+</html>
